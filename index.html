@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bibllo CEO Finance</title>
+<style>
+:root{
+ --navy:#070B52;--blue:#1102A3;--blue2:#171BA0;--cyan:#0BCEC8;--yellow:#FECE00;
+ --orange:#EB832C;--purple:#A98BFF;--white:#fff;--muted:#C8CEFF;--border:rgba(255,255,255,.13);
+ --panel:rgba(255,255,255,.075);--deep:rgba(2,6,58,.58);--good:#67E4B1;--bad:#FF7D92;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(145deg,var(--navy),#0c116d 46%,var(--blue2));color:#fff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}
+.shell{max-width:1520px;margin:auto;padding:22px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:8px 0 18px}
+.brand{display:flex;align-items:center;gap:12px}
+.brandmark{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,var(--cyan),#6ef0e6);display:grid;place-items:center;color:var(--navy);font-weight:1000;font-size:18px;box-shadow:0 10px 30px rgba(11,206,200,.18)}
+.brand small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.16em;font-weight:900}.brand b{font-size:18px}
+.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn,.file-btn{min-height:42px;border-radius:12px;border:0;padding:0 14px;font-weight:900;font-size:11px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.btn.primary{background:var(--cyan);color:var(--navy)}.btn.light,.file-btn{background:#fff;color:var(--navy)}.btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--border)}
+input[type=file]{display:none}.load-status{font-size:9px;color:#a2f5ed;min-width:120px;text-align:right}
+
+.nav{display:flex;gap:6px;overflow:auto;padding-bottom:6px;margin-bottom:16px}
+.nav button{white-space:nowrap;border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--muted);padding:10px 14px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer}
+.nav button.active{background:#fff;color:var(--navy)}
+
+.page{display:none}.page.active{display:block}
+.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:14px;margin-bottom:14px}
+.hero-card{min-height:180px;border-radius:24px;padding:24px;background:linear-gradient(135deg,rgba(17,2,163,.84),rgba(11,206,200,.16));border:1px solid var(--border);position:relative;overflow:hidden}
+.hero-card:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(254,206,0,.16);right:-80px;top:-80px}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:#8cf1e9;font-weight:900}.hero-card h1{font-size:34px;line-height:1.02;margin:10px 0 12px;max-width:780px}.hero-card p{max-width:760px;color:#d9ddff;font-size:13px;line-height:1.55;margin:0}
+.hero-side{border-radius:24px;background:#fff;color:var(--navy);padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.hero-cash-block{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.hero-side small{display:block;font-size:11px;text-transform:uppercase;color:#737aa6;font-weight:900;letter-spacing:.04em;line-height:1.35}
+.hero-side b{display:block;font-size:38px;line-height:1;font-weight:950;margin:0}
+.hero-side p{font-size:11px;color:#6f77a5;line-height:1.5;margin:4px 0 0}
+.pulse{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:900;color:#0b7b72}.pulse i{width:8px;height:8px;background:var(--cyan);border-radius:50%;display:inline-block}
+
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:14px 0}
+.kpi{border-radius:18px;background:var(--panel);border:1px solid var(--border);padding:15px;min-width:0}
+.kpi small{font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:900}.kpi b{font-size:24px;display:block;margin-top:5px;white-space:nowrap}.kpi span{font-size:10px;color:#99f0e8;display:block;margin-top:4px}.kpi.white{background:#fff;color:var(--navy)}.kpi.white small{color:#7078a8}.kpi.white span{color:#5b628d}
+
+.grid2{display:grid;grid-template-columns:1.4fr .8fr;gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.panel{background:var(--deep);border:1px solid var(--border);border-radius:20px;padding:17px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:12px}.panel h2,.panel h3{margin:0;font-size:15px}.panel p{margin:4px 0 0;color:var(--muted);font-size:10px;line-height:1.4}
+.section-title{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;flex-wrap:wrap;margin:22px 0 10px}.section-title h2{font-size:18px;margin:0}.section-title p{font-size:10px;color:var(--muted);margin:4px 0 0}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10px;color:var(--muted)}.legend span{display:flex;gap:5px;align-items:center}.dot{width:8px;height:8px;border-radius:3px;display:inline-block}.dot.cyan{background:var(--cyan)}.dot.yellow{background:var(--yellow)}.dot.orange{background:var(--orange)}.dot.purple{background:var(--purple)}
+
+.svg-chart{width:100%;height:290px;display:block}.svg-chart text{font-family:inherit}
+.cat-list{display:flex;flex-direction:column;gap:9px}.cat{padding:11px;border-radius:14px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09)}.cat-top{display:flex;justify-content:space-between;gap:10px;font-size:10px;font-weight:900}.track{height:7px;border-radius:999px;background:rgba(255,255,255,.11);overflow:hidden;margin-top:8px}.fill{height:100%;border-radius:999px;background:var(--cyan)}.fill.over{background:var(--bad)}.cat-meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:8px;margin-top:6px}
+
+.month-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}.month-card{background:#fff;color:var(--navy);border-radius:17px;padding:14px}.month-card small{font-size:8px;text-transform:uppercase;color:#747ca8;font-weight:900}.month-card b{display:block;font-size:17px;margin:5px 0}.month-card span{font-size:8px;color:#747ca8;line-height:1.4}
+
+.table-wrap{overflow:auto;border:1px solid rgba(255,255,255,.1);border-radius:14px}.data-table{border-collapse:collapse;width:100%;min-width:1020px;font-size:9px}.data-table th,.data-table td{padding:9px 10px;border-right:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);text-align:right;white-space:nowrap}.data-table th{background:rgba(255,255,255,.07);color:#bfc6f7;text-transform:uppercase;font-size:8px}.data-table th:first-child,.data-table td:first-child{text-align:left;position:sticky;left:0;background:#0a0e66;z-index:1;font-weight:900}.good{color:#8cf1c9}.bad{color:#ff9bab}
+
+.calc-layout{display:grid;grid-template-columns:.78fr 1.22fr;gap:12px}.calc-form{background:#fff;color:var(--navy);border-radius:22px;padding:18px}.calc-form h2{margin:0 0 4px;font-size:16px}.calc-form p{margin:0 0 16px;color:#6f77a4;font-size:9px;line-height:1.45}
+.field{margin-bottom:12px}.field label{font-size:8px;text-transform:uppercase;color:#737aa7;font-weight:900;display:block;margin-bottom:5px}.field input,.field select{width:100%;height:42px;border-radius:11px;border:1px solid #dfe2f4;padding:0 11px;color:var(--navy);font-size:14px;font-weight:850;outline:none}.field input:focus,.field select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(11,206,200,.13)}
+.quick-scenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px}.quick-scenarios button{border:1px solid #e1e4f5;background:#f5f6fd;color:#4d568b;border-radius:10px;padding:8px 4px;font-size:8px;font-weight:900;cursor:pointer}.quick-scenarios button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.result{border-radius:16px;background:rgba(255,255,255,.07);border:1px solid var(--border);padding:14px}.result small{font-size:8px;color:var(--muted);text-transform:uppercase;font-weight:900}.result b{display:block;font-size:21px;margin-top:5px}.result span{font-size:8px;color:#9cf2ea;display:block;margin-top:4px}.result.key{background:var(--cyan);color:var(--navy);border:0}.result.key small,.result.key span{color:#075a55}.result.warn{background:rgba(254,206,0,.12);border-color:rgba(254,206,0,.28)}
+.decision{margin-top:10px;border-radius:18px;padding:15px;background:#fff;color:var(--navy)}.decision small{font-size:8px;color:#737aa7;text-transform:uppercase;font-weight:900}.decision b{font-size:19px;display:block;margin:4px 0}.decision p{font-size:9px;color:#656e9c;line-height:1.5;margin:0}
+.capacity{margin-top:12px}.capacity-row{display:grid;grid-template-columns:78px 1fr 90px;gap:8px;align-items:center;margin:8px 0}.capacity-row span{font-size:8px;color:var(--muted)}.capacity-bar{height:8px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden}.capacity-bar i{display:block;height:100%;background:var(--orange);border-radius:999px}.capacity-row b{text-align:right;font-size:9px}
+
+.scenario-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.scenario{border-radius:20px;padding:18px;background:rgba(255,255,255,.07);border:1px solid var(--border)}.scenario.base{background:#fff;color:var(--navy)}.scenario h3{font-size:15px;margin:0 0 4px}.scenario .tag{font-size:8px;text-transform:uppercase;font-weight:900;color:#9bf0e8}.scenario.base .tag{color:#0d7770}.scenario-metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.sm{padding:10px;border-radius:12px;background:rgba(255,255,255,.06)}.scenario.base .sm{background:#f3f4fb}.sm small{font-size:7px;text-transform:uppercase;color:var(--muted);font-weight:900}.scenario.base .sm small{color:#767ea8}.sm b{display:block;font-size:15px;margin-top:3px}
+.alerts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.alert{border-radius:16px;padding:14px;border:1px solid var(--border);background:rgba(255,255,255,.06)}.alert small{font-size:8px;color:var(--muted);font-weight:900;text-transform:uppercase}.alert b{display:block;font-size:14px;margin:4px 0}.alert p{font-size:8px;color:#cfd4ff;line-height:1.4;margin:0}
+
+@media(max-width:1180px){.kpis{grid-template-columns:repeat(3,1fr)}.grid2,.calc-layout{grid-template-columns:1fr}.scenario-grid,.grid3,.alerts{grid-template-columns:1fr 1fr}.month-strip{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.shell{padding:14px}.hero{grid-template-columns:1fr}.hero-card h1{font-size:27px}.kpis,.result-grid,.scenario-grid,.grid3,.alerts,.month-strip{grid-template-columns:1fr}.tools>*{width:100%}.load-status{text-align:left}.capacity-row{grid-template-columns:65px 1fr 70px}.quick-scenarios{grid-template-columns:1fr}}
+
+.monthly-sim{margin-top:12px}
+.monthly-sim .table-wrap{max-height:none}
+.sim-table{border-collapse:collapse;width:100%;min-width:1120px;font-size:9px}
+.sim-table th,.sim-table td{padding:10px 9px;border-right:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);text-align:right;white-space:nowrap}
+.sim-table th{background:rgba(255,255,255,.08);color:#bbc3f4;text-transform:uppercase;font-size:8px;letter-spacing:.03em}
+.sim-table th:first-child,.sim-table td:first-child{text-align:left;position:sticky;left:0;background:#090e65;z-index:2;font-weight:900}
+.sim-table tr.risk td{background:rgba(255,125,146,.055)}
+.sim-table tr.safe td{background:rgba(103,228,177,.025)}
+.sim-table .money{font-weight:900}.sim-table .status-pill{display:inline-flex;padding:5px 8px;border-radius:999px;font-size:7px;font-weight:900;text-transform:uppercase}
+.status-pill.ok{background:rgba(103,228,177,.16);color:#90f3ca}.status-pill.warn{background:rgba(254,206,0,.15);color:#ffe36f}.status-pill.bad{background:rgba(255,125,146,.16);color:#ffabb8}
+.sim-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.sim-summary .ss{border-radius:14px;padding:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.sim-summary small{font-size:7px;text-transform:uppercase;color:var(--muted);font-weight:900}.sim-summary b{display:block;font-size:16px;margin-top:4px}.sim-summary span{font-size:8px;color:#9af1e8;display:block;margin-top:3px}
+.sim-bar-wrap{height:210px;display:flex;align-items:flex-end;gap:8px;overflow:auto;padding:12px 4px 0}
+.sim-month{min-width:70px;flex:1;text-align:center}.sim-bars{height:160px;display:flex;align-items:flex-end;justify-content:center;gap:5px}
+.sim-vbar{width:18px;min-height:2px;border-radius:6px 6px 2px 2px}.sim-vbar.users{background:var(--cyan)}.sim-vbar.spend{background:var(--orange)}
+.sim-v{font-size:7px;font-weight:900;margin-bottom:3px}.sim-l{font-size:8px;color:var(--muted);font-weight:900;margin-top:6px}
+.start-badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 10px;background:rgba(11,206,200,.12);border:1px solid rgba(11,206,200,.25);font-size:8px;color:#a2f5ed;font-weight:900}
+@media(max-width:900px){.sim-summary{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.sim-summary{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+ <div class="brand"><div class="brandmark">B</div><div><small>CEO Control</small><b>Bibllo Finance</b></div></div>
+ <div class="tools">
+   <button class="btn primary" id="refreshBtn" type="button">Atualizar JSON</button>
+   <label class="file-btn" id="chooseLabel" for="fileInput" hidden>Escolher financeiro.json</label>
+   <input id="fileInput" type="file" accept=".json,application/json">
+   <button class="btn ghost" id="downloadBtn" type="button">Baixar JSON atual</button>
+   <div class="load-status" id="loadStatus">Lendo financeiro.json...</div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Navegação do painel">
+ <button type="button" class="active" data-page="overview">Visão CEO</button>
+ <button type="button" data-page="investments">Investimentos</button>
+ <button type="button" data-page="revenue">Receita & Usuários</button>
+ <button type="button" data-page="cac">Simulador CAC</button>
+ <button type="button" data-page="scenarios">Cenários</button>
+</nav>
+
+<section class="page active" id="page-overview">
+ <div class="hero">
+  <div class="hero-card">
+   <div class="eyebrow">Painel executivo • pré-lançamento + 12 meses de operação</div>
+   <h1>Quanto investir, quando acelerar e quanto caixa preservar.</h1>
+   <p>Uma visão única de pré-lançamento, investimento, crescimento, receita, caixa e aquisição. A operação comercial está projetada para começar em dezembro/2026.</p>
+  </div>
+  <div class="hero-side">
+   <div class="hero-cash-block"><small>Caixa projetado ao fim de 12 meses</small><b id="heroCash">R$ 0</b></div>
+   <div><span class="pulse"><i></i><span id="heroSignal">calculando...</span></span><p id="heroText">Aguardando dados do financeiro.json.</p></div>
+  </div>
+ </div>
+
+ <div class="kpis">
+  <div class="kpi"><small>Caixa inicial</small><b id="kCash0">R$ 0</b><span>base de simulação</span></div>
+  <div class="kpi"><small>Investimento planejado</small><b id="kPlan">R$ 0</b><span>pré-lançamento + operação</span></div>
+  <div class="kpi"><small>Receita projetada</small><b id="kRev">R$ 0</b><span>faturamento bruto</span></div>
+  <div class="kpi"><small>MRR mês 12</small><b id="kMrr">R$ 0</b><span id="kMrrUsers">0 pagantes</span></div>
+  <div class="kpi"><small>Break-even acumulado</small><b id="kBE">—</b><span id="kBESub">a calcular</span></div>
+  <div class="kpi white"><small>CAC base</small><b id="kCAC">R$ 0</b><span id="kPayback">payback —</span></div>
+ </div>
+
+ <div class="grid2">
+  <div class="panel">
+   <div class="panel-head"><div><h2>Caixa projetado</h2><p>Receita projetada menos os investimentos planejados, partindo do caixa inicial.</p></div><div class="legend"><span><i class="dot cyan"></i>Caixa</span><span><i class="dot yellow"></i>Reserva mínima</span></div></div>
+   <svg id="cashSvg" class="svg-chart" viewBox="0 0 900 290" role="img" aria-label="Evolução do caixa projetado"></svg>
+  </div>
+  <div class="panel">
+   <div class="panel-head"><div><h2>Alertas para decisão</h2><p>Leitura executiva das principais tensões do plano.</p></div></div>
+   <div id="alertsBox" class="alerts" style="grid-template-columns:1fr"></div>
+  </div>
+ </div>
+
+ <div class="month-strip" id="overviewMonths"></div>
+</section>
+
+<section class="page" id="page-investments">
+ <div class="section-title"><div><h2>Investimentos planejados × realizados</h2><p>Controle por categoria, mês e desvio.</p></div></div>
+ <div class="grid2">
+  <div class="panel">
+   <div class="panel-head"><div><h3>Evolução mensal</h3><p>Planejado e realizado por mês.</p></div><div class="legend"><span><i class="dot cyan"></i>Planejado</span><span><i class="dot yellow"></i>Realizado</span></div></div>
+   <svg id="investmentSvg" class="svg-chart" viewBox="0 0 900 290" role="img" aria-label="Planejado versus realizado"></svg>
+  </div>
+  <div class="panel"><div class="panel-head"><div><h3>Execução por categoria</h3><p>Quanto do orçamento já foi executado.</p></div></div><div id="categoryList" class="cat-list"></div></div>
+ </div>
+ <div class="panel" style="margin-top:12px"><div class="panel-head"><div><h3>Detalhamento mensal</h3><p>Planejado, realizado e desvio por frente.</p></div></div><div class="table-wrap"><table class="data-table" id="investmentTable"></table></div></div>
+</section>
+
+<section class="page" id="page-revenue">
+ <div class="section-title"><div><h2>Receita e crescimento da base pagante</h2><p>Operação comercial iniciando em dezembro/2026, com projeção de 20 para 1.200 usuários pagantes em 12 meses.</p></div></div>
+ <div class="kpis">
+  <div class="kpi"><small>Usuários mês 1</small><b id="u1">0</b><span>pagantes</span></div>
+  <div class="kpi"><small>Usuários mês 12</small><b id="u12">0</b><span>pagantes</span></div>
+  <div class="kpi"><small>Crescimento da base</small><b id="uGrowth">0x</b><span>em 12 meses</span></div>
+  <div class="kpi"><small>Ticket médio</small><b id="ticketKpi">R$ 0</b><span>mensal</span></div>
+  <div class="kpi"><small>Receita 12m</small><b id="revenue12">R$ 0</b><span>acumulada</span></div>
+  <div class="kpi white"><small>MRR mês 12</small><b id="mrr12">R$ 0</b><span>recorrência projetada</span></div>
+ </div>
+ <div class="grid2">
+  <div class="panel"><div class="panel-head"><div><h3>MRR × investimento</h3><p>Quando o faturamento mensal passa a sustentar a estrutura planejada.</p></div><div class="legend"><span><i class="dot orange"></i>MRR</span><span><i class="dot purple"></i>Investimento</span></div></div><svg id="revenueSvg" class="svg-chart" viewBox="0 0 900 290"></svg></div>
+  <div class="panel"><div class="panel-head"><div><h3>Base pagante mês a mês</h3><p>Projeção e realizado de referência.</p></div></div><div class="table-wrap"><table class="data-table" id="usersTable" style="min-width:420px"></table></div></div>
+ </div>
+</section>
+
+<section class="page" id="page-cac">
+ <div class="section-title">
+  <div>
+   <h2>Simulador CAC • mês a mês</h2>
+   <p>A operação começa em <strong>dezembro/2026</strong>. A simulação mostra como chegar à meta de usuários ativos considerando churn, CAC, ticket, caixa e limite mensal de aquisição.</p>
+  </div>
+  <div class="start-badge">● Início padrão: Dez/26</div>
+ </div>
+
+ <div class="calc-layout">
+  <div class="calc-form">
+   <h2>Premissas da aquisição</h2>
+   <p>Altere os campos e veja toda a curva de 12 meses ser recalculada imediatamente.</p>
+   <div class="quick-scenarios" id="quickScenarios"></div>
+
+   <div class="field"><label for="startMonthInput">Início da operação</label><input id="startMonthInput" type="month" value="2026-12"></div>
+   <div class="field"><label for="startUsersInput">Usuários pagantes no mês 1</label><input id="startUsersInput" type="number" min="1" step="1"></div>
+   <div class="field"><label for="targetUsers">Meta de usuários pagantes no mês 12</label><input id="targetUsers" type="number" min="1" step="1"></div>
+   <div class="field"><label for="cacInput">CAC esperado (R$)</label><input id="cacInput" type="number" min="1" step="1"></div>
+   <div class="field"><label for="ticketInput">Ticket médio mensal (R$)</label><input id="ticketInput" type="number" min="1" step="1"></div>
+   <div class="field"><label for="churnInput">Churn mensal (%)</label><input id="churnInput" type="number" min="0" max="99" step=".1"></div>
+   <div class="field"><label for="reserveInput">Reserva mínima de caixa (R$)</label><input id="reserveInput" type="number" min="0" step="100"></div>
+   <div class="field"><label for="budgetInput">Máximo de aquisição por mês (R$)</label><input id="budgetInput" type="number" min="1" step="100"></div>
+  </div>
+
+  <div>
+   <div class="result-grid">
+    <div class="result key"><small>Investimento CAC em 12m</small><b id="simInvestment">R$ 0</b><span>inclui reposição do churn</span></div>
+    <div class="result"><small>MRR no mês 12</small><b id="simMrr">R$ 0</b><span>meta final × ticket</span></div>
+    <div class="result"><small>Payback simples</small><b id="simPayback">0 meses</b><span>CAC ÷ ticket</span></div>
+    <div class="result"><small>Receita projetada 12m</small><b id="simRevenue12">R$ 0</b><span>soma do MRR mensal</span></div>
+    <div class="result"><small>Pico de aquisição</small><b id="simMonths">R$ 0</b><span>maior investimento mensal</span></div>
+    <div class="result warn"><small>ROAS 12m estimado</small><b id="simRoas">0x</b><span>receita ÷ aquisição</span></div>
+   </div>
+
+   <div class="decision">
+    <small>Leitura executiva</small>
+    <b id="decisionTitle">Calculando...</b>
+    <p id="decisionText"></p>
+   </div>
+
+   <div class="panel capacity">
+    <div class="panel-head">
+     <div><h3>Curva de aquisição</h3><p>Usuários ativos e investimento em aquisição mês a mês.</p></div>
+     <div class="legend"><span><i class="dot cyan"></i>Usuários</span><span><i class="dot orange"></i>Investimento CAC</span></div>
+    </div>
+    <div id="monthlySimChart" class="sim-bar-wrap"></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="panel monthly-sim">
+  <div class="panel-head">
+   <div>
+    <h3>Plano mensal de aquisição</h3>
+    <p>Para cada mês: base retida após churn, novos usuários necessários, investimento em CAC, MRR e caixa projetado após aquisição.</p>
+   </div>
+  </div>
+  <div class="sim-summary">
+   <div class="ss"><small>Total de usuários adquiridos</small><b id="grossAdds12">0</b><span>inclui reposição do churn</span></div>
+   <div class="ss"><small>Perdas estimadas por churn</small><b id="churnLoss12">0</b><span>ao longo dos 12 meses</span></div>
+   <div class="ss"><small>Menor caixa projetado</small><b id="minCash12">R$ 0</b><span id="minCashMonth">—</span></div>
+   <div class="ss"><small>Capital extra necessário</small><b id="extraCapital12">R$ 0</b><span>para preservar a reserva</span></div>
+  </div>
+  <div class="table-wrap"><table class="sim-table" id="monthlySimTable"></table></div>
+ </div>
+</section>
+
+<section class="page" id="page-scenarios">
+ <div class="section-title"><div><h2>Cenários de crescimento</h2><p>Compare a pressão de CAC, ticket e churn antes de acelerar investimento.</p></div></div>
+ <div id="scenarioGrid" class="scenario-grid"></div>
+ <div class="panel" style="margin-top:12px"><div class="panel-head"><div><h3>Como interpretar</h3><p>O cenário não substitui o realizado; ele ajuda a dimensionar o risco antes de comprometer caixa.</p></div></div><div id="scenarioAlerts" class="alerts"></div></div>
+</section>
+</div>
+
+<script>
+(()=>{
+const root=document;
+const BRL=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const NF=new Intl.NumberFormat('pt-BR');
+const MF=new Intl.DateTimeFormat('pt-BR',{month:'short',year:'2-digit',timeZone:'UTC'});
+const n=v=>Number.isFinite(Number(v))?Number(v):0;
+const sum=a=>a.reduce((x,y)=>x+n(y),0);
+const clamp=(v,min,max)=>Math.max(min,Math.min(max,n(v)));
+const ml=k=>{const [y,m]=k.split('-').map(Number);return MF.format(new Date(Date.UTC(y,m-1,1))).replace('.','')};
+let current=null,calcState={};
+
+function norm(d){
+ const meses=Array.isArray(d.meses)?d.meses:[];
+ const cfg=d.configuracao||{}, pr=d.projecaoReceita||{};
+ return {
+  atualizadoEm:d.atualizadoEm||'',modoDemo:!!d.modoDemo,observacao:d.observacao||'',meses,
+  configuracao:{
+   caixaInicial:n(cfg.caixaInicial),reservaMinima:n(cfg.reservaMinima),ticketMedio:n(cfg.ticketMedio),
+   cacBase:n(cfg.cacBase),churnMensal:n(cfg.churnMensal),orcamentoMaxAquisicaoMes:n(cfg.orcamentoMaxAquisicaoMes)
+  },
+  categorias:(Array.isArray(d.categorias)?d.categorias:[]).map(c=>({
+   nome:c.nome||'Sem nome',
+   planejado:Object.fromEntries(meses.map(m=>[m,n(c.planejado?.[m])])),
+   realizado:Object.fromEntries(meses.map(m=>[m,n(c.realizado?.[m])]))
+  })),
+  projecaoReceita:{
+   usuariosPagantes:Object.fromEntries(meses.map(m=>[m,n(pr.usuariosPagantes?.[m])])),
+   usuariosRealizados:Object.fromEntries(meses.map(m=>[m,n(pr.usuariosRealizados?.[m])])),
+   receitaRealizada:Object.fromEntries(meses.map(m=>[m,n(pr.receitaRealizada?.[m])]))
+  },
+  simulador:d.simulador||{},
+  cenarios:Array.isArray(d.cenarios)?d.cenarios:[]
+ }
+}
+
+function finance(d){
+ const mp=Object.fromEntries(d.meses.map(m=>[m,0])),mr=Object.fromEntries(d.meses.map(m=>[m,0]));
+ d.categorias.forEach(c=>d.meses.forEach(m=>{mp[m]+=c.planejado[m];mr[m]+=c.realizado[m]}));
+ const users=d.projecaoReceita.usuariosPagantes,ticket=d.configuracao.ticketMedio;
+ const rev=Object.fromEntries(d.meses.map(m=>[m,users[m]*ticket]));
+ const cash={},cumResult={};let c=d.configuracao.caixaInicial,cr=0,be='';
+ d.meses.forEach(m=>{c+=rev[m]-mp[m];cr+=rev[m]-mp[m];cash[m]=c;cumResult[m]=cr;if(!be&&cr>=0&&rev[m]>0)be=m});
+ return{mp,mr,users,rev,cash,cumResult,be,totalPlan:sum(Object.values(mp)),totalReal:sum(Object.values(mr)),totalRev:sum(Object.values(rev)),endCash:c}
+}
+
+function lineSvg(svgId, series, months, reserve=null, colors=['#0BCEC8','#FECE00']){
+ const svg=document.getElementById(svgId);if(!svg)return;
+ const vals=series.flatMap(s=>months.map(m=>n(s[m])));if(reserve!==null)vals.push(reserve);
+ let min=Math.min(0,...vals),max=Math.max(1,...vals);if(max===min)max=min+1;
+ const W=900,H=290,L=58,R=20,T=22,B=42,iw=W-L-R,ih=H-T-B;
+ const x=i=>L+(months.length===1?0:i*iw/(months.length-1));
+ const y=v=>T+(max-v)*ih/(max-min);
+ let h='';
+ for(let i=0;i<5;i++){const val=min+(max-min)*i/4,yy=y(val);h+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.08)"/><text x="${L-8}" y="${yy+3}" fill="#9ea7dd" font-size="9" text-anchor="end">${Math.round(val/1000)}k</text>`}
+ months.forEach((m,i)=>h+=`<text x="${x(i)}" y="${H-14}" fill="#aeb6ed" font-size="9" text-anchor="middle">${ml(m)}</text>`);
+ if(reserve!==null){const yy=y(reserve);h+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#FECE00" stroke-dasharray="5 5" opacity=".8"/><text x="${W-R}" y="${yy-5}" fill="#FECE00" font-size="8" text-anchor="end">reserva</text>`}
+ series.forEach((s,si)=>{const pts=months.map((m,i)=>`${x(i)},${y(s[m])}`).join(' ');h+=`<polyline points="${pts}" fill="none" stroke="${colors[si]||colors[0]}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;months.forEach((m,i)=>h+=`<circle cx="${x(i)}" cy="${y(s[m])}" r="4" fill="${colors[si]||colors[0]}"/>`)});
+ svg.innerHTML=h
+}
+
+function barSvg(svgId,a,b,months,colors=['#0BCEC8','#FECE00']){
+ const svg=document.getElementById(svgId);if(!svg)return;
+ const max=Math.max(1,...months.flatMap(m=>[a[m],b[m]]));const W=900,H=290,L=45,R=15,T=18,B=42,iw=W-L-R,ih=H-T-B,g=iw/months.length,bw=Math.max(8,Math.min(22,g*.24));
+ let h='';
+ for(let i=0;i<5;i++){const val=max*i/4,yy=T+ih-(val/max)*ih;h+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.08)"/><text x="${L-6}" y="${yy+3}" fill="#9ea7dd" font-size="9" text-anchor="end">${Math.round(val/1000)}k</text>`}
+ months.forEach((m,i)=>{const cx=L+i*g+g/2,ha=(a[m]/max)*ih,hb=(b[m]/max)*ih;h+=`<rect x="${cx-bw-3}" y="${T+ih-ha}" width="${bw}" height="${ha}" rx="5" fill="${colors[0]}"/><rect x="${cx+3}" y="${T+ih-hb}" width="${bw}" height="${hb}" rx="5" fill="${colors[1]}"/><text x="${cx}" y="${H-14}" fill="#aeb6ed" font-size="9" text-anchor="middle">${ml(m)}</text>`});
+ svg.innerHTML=h
+}
+
+function render(dRaw){
+ const d=norm(dRaw);current=d;const f=finance(d),cfg=d.configuracao,months=d.meses;
+ heroCash.textContent=BRL.format(f.endCash);kCash0.textContent=BRL.format(cfg.caixaInicial);kPlan.textContent=BRL.format(f.totalPlan);kRev.textContent=BRL.format(f.totalRev);
+ const last=months[months.length-1],u12v=f.users[last]||0,mrr=u12v*cfg.ticketMedio;
+ kMrr.textContent=BRL.format(mrr);kMrrUsers.textContent=`${NF.format(u12v)} pagantes`;kBE.textContent=f.be?ml(f.be):'Após 12m';kBESub.textContent=f.be?'resultado acumulado positivo':'não atingido';kCAC.textContent=BRL.format(cfg.cacBase);kPayback.textContent=`payback ${(cfg.ticketMedio?cfg.cacBase/cfg.ticketMedio:0).toFixed(1).replace('.',',')} meses`;
+ if(f.endCash>=cfg.reservaMinima){heroSignal.textContent='Plano preserva a reserva';heroText.textContent=`Caixa final ${BRL.format(f.endCash)} contra reserva mínima de ${BRL.format(cfg.reservaMinima)}.`}else{heroSignal.textContent='Atenção à reserva';heroText.textContent=`O caixa projetado termina abaixo da reserva mínima de ${BRL.format(cfg.reservaMinima)}.`}
+ lineSvg('cashSvg',[f.cash],months,cfg.reservaMinima,['#0BCEC8']);
+ barSvg('investmentSvg',f.mp,f.mr,months,['#0BCEC8','#FECE00']);barSvg('revenueSvg',f.rev,f.mp,months,['#EB832C','#A98BFF']);
+
+ alertsBox.innerHTML='';
+ const minCash=Math.min(...Object.values(f.cash)),minMonth=months.find(m=>f.cash[m]===minCash);
+ const marketingNames=['Agência de Marketing','Campanhas de Marketing'];const marketingPlan=sum(d.categorias.filter(c=>marketingNames.includes(c.nome)).flatMap(c=>months.map(m=>c.planejado[m])));
+ const alerts=[
+  ['Menor caixa projetado',BRL.format(minCash),`${ml(minMonth)} • reserva ${BRL.format(cfg.reservaMinima)}`],
+  ['Investimento em marketing',BRL.format(marketingPlan),`${f.totalRev?Math.round(marketingPlan/f.totalRev*100):0}% da receita projetada em 12m`],
+  ['Receita / investimento',`${f.totalPlan?(f.totalRev/f.totalPlan).toFixed(1).replace('.',','):0}x`,'relação bruta projetada']
+ ];
+ alerts.forEach(a=>{const e=document.createElement('div');e.className='alert';e.innerHTML=`<small>${a[0]}</small><b>${a[1]}</b><p>${a[2]}</p>`;alertsBox.appendChild(e)});
+
+ overviewMonths.innerHTML='';months.slice(0,4).forEach(m=>{const e=document.createElement('div');e.className='month-card';e.innerHTML=`<small>${ml(m)}</small><b>${BRL.format(f.cash[m])}</b><span>Receita ${BRL.format(f.rev[m])} • Investimento ${BRL.format(f.mp[m])}</span>`;overviewMonths.appendChild(e)});
+
+ categoryList.innerHTML='';d.categorias.forEach(c=>{const p=sum(months.map(m=>c.planejado[m])),r=sum(months.map(m=>c.realizado[m])),pc=p?Math.round(r/p*100):0;const e=document.createElement('div');e.className='cat';e.innerHTML=`<div class="cat-top"><span>${c.nome}</span><span>${BRL.format(r)} / ${BRL.format(p)}</span></div><div class="track"><div class="fill ${pc>100?'over':''}" style="width:${Math.min(pc,100)}%"></div></div><div class="cat-meta"><span>${pc}% executado</span><span>${BRL.format(p-r)} saldo</span></div>`;categoryList.appendChild(e)});
+
+ let h='<thead><tr><th>Investimento</th>';months.forEach(m=>h+=`<th>${ml(m)}<br>Plan / Real</th>`);h+='<th>Total Plan.</th><th>Total Real.</th><th>Desvio</th></tr></thead><tbody>';
+ d.categorias.forEach(c=>{const p=sum(months.map(m=>c.planejado[m])),r=sum(months.map(m=>c.realizado[m]));h+=`<tr><td>${c.nome}</td>`;months.forEach(m=>h+=`<td>${BRL.format(c.planejado[m])}<br><span style="color:#FECE00">${BRL.format(c.realizado[m])}</span></td>`);h+=`<td>${BRL.format(p)}</td><td>${BRL.format(r)}</td><td class="${r-p>0?'bad':'good'}">${BRL.format(r-p)}</td></tr>`});investmentTable.innerHTML=h+'</tbody>';
+
+ const opStart=(d.simulador&&d.simulador.inicio)||cfg.inicioOperacao||months.find(m=>f.users[m]>0)||months[0];
+ const start=f.users[opStart]||0;
+ u1.textContent=NF.format(start);u12.textContent=NF.format(u12v);uGrowth.textContent=start?`${(u12v/start).toFixed(1).replace('.',',')}x`:'—';ticketKpi.textContent=BRL.format(cfg.ticketMedio);revenue12.textContent=BRL.format(f.totalRev);mrr12.textContent=BRL.format(mrr);
+ usersTable.innerHTML='<thead><tr><th>Mês</th><th>Proj.</th><th>Real.</th><th>MRR</th></tr></thead><tbody>'+months.map(m=>`<tr><td>${ml(m)}</td><td>${NF.format(d.projecaoReceita.usuariosPagantes[m])}</td><td>${d.projecaoReceita.usuariosRealizados[m]?NF.format(d.projecaoReceita.usuariosRealizados[m]):'—'}</td><td>${BRL.format(f.rev[m])}</td></tr>`).join('')+'</tbody>';
+
+ setupCalculator(d,f);renderScenarios(d);
+}
+
+function setupCalculator(d,f){
+ const s=d.simulador||{},c=d.configuracao;
+ const defaultStart=s.inicio||c.inicioOperacao||'2026-12';
+ const defaultStartUsers=Math.max(1,Math.round(n(s.usuariosMes1)||20));
+ const defaultTarget=Math.max(defaultStartUsers,Math.round(n(s.metaUsuariosMes12)||1200));
+
+ startMonthInput.value=defaultStart;
+ startUsersInput.value=defaultStartUsers;
+ targetUsers.value=defaultTarget;
+ cacInput.value=n(s.cac)||c.cacBase||75;
+ ticketInput.value=n(s.ticket)||c.ticketMedio||60;
+ churnInput.value=((n(s.churnMensal)||c.churnMensal||0.04)*100).toFixed(1);
+ reserveInput.value=n(s.reservaMinima)||c.reservaMinima||10000;
+ budgetInput.value=n(s.orcamentoMaxMes)||c.orcamentoMaxAquisicaoMes||18000;
+
+ quickScenarios.innerHTML='';
+ d.cenarios.forEach((sc,i)=>{
+  const b=document.createElement('button');b.type='button';b.textContent=sc.nome;b.dataset.i=i;
+  if(sc.nome.toLowerCase()==='base')b.classList.add('active');
+  b.addEventListener('click',()=>{
+   quickScenarios.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+   cacInput.value=sc.cac;ticketInput.value=sc.ticket;churnInput.value=(n(sc.churnMensal)*100).toFixed(1);
+   if(sc.usuariosMes12)targetUsers.value=sc.usuariosMes12;
+   calc();
+  });
+  quickScenarios.appendChild(b)
+ });
+
+ [startMonthInput,startUsersInput,targetUsers,cacInput,ticketInput,churnInput,reserveInput,budgetInput].forEach(el=>{el.oninput=calc;el.onchange=calc});
+ calc();
+
+ function addMonths(key,count){
+  const [y,m]=key.split('-').map(Number),dt=new Date(Date.UTC(y,m-1+count,1));
+  return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth()+1).padStart(2,'0')}`
+ }
+
+ function makeCurve(startUsers,target,simMonths){
+  const baseCurve=s.curvaUsuarios||{};
+  const baseVals=simMonths.map(m=>n(baseCurve[m])).filter(v=>v>0);
+  if(baseVals.length===12){
+   const b0=baseVals[0],b1=baseVals[baseVals.length-1],range=Math.max(1,b1-b0);
+   return baseVals.map(v=>Math.round(startUsers+((v-b0)/range)*(target-startUsers)))
+  }
+  if(startUsers===target)return Array(12).fill(target);
+  const ratio=Math.pow(target/startUsers,1/11);
+  return Array.from({length:12},(_,i)=>Math.round(startUsers*Math.pow(ratio,i)))
+ }
+
+ function operatingCostFor(month){
+  return d.categorias.reduce((acc,c)=>acc+n(c.planejado?.[month]),0)
+ }
+
+ function calc(){
+  const startMonth=startMonthInput.value||'2026-12';
+  const startUsers=Math.max(1,Math.round(n(startUsersInput.value)));
+  const target=Math.max(startUsers,Math.round(n(targetUsers.value)));
+  const cac=Math.max(1,n(cacInput.value));
+  const ticket=Math.max(1,n(ticketInput.value));
+  const churn=clamp(n(churnInput.value)/100,0,.99);
+  const reserve=Math.max(0,n(reserveInput.value));
+  const budget=Math.max(1,n(budgetInput.value));
+
+  const simMonths=Array.from({length:12},(_,i)=>addMonths(startMonth,i));
+  const curve=makeCurve(startUsers,target,simMonths);
+
+  // Caixa começa no início do horizonte financeiro e atravessa pré-lançamento antes de Dez/26.
+  const firstFinanceMonth=d.meses[0]||startMonth;
+  let cash=d.configuracao.caixaInicial;
+  for(const m of d.meses){
+   if(m>=startMonth)break;
+   const baseUsers=n(d.projecaoReceita.usuariosPagantes?.[m]);
+   cash+=baseUsers*ticket-operatingCostFor(m)
+  }
+
+  const rows=[];
+  let prevActive=0,totalSpend=0,totalRevenue=0,totalGrossAdds=0,totalChurnLoss=0,peakSpend=0,minCash=Infinity,minCashAt='',extraCapital=0;
+
+  simMonths.forEach((m,i)=>{
+   const retained=i===0?0:prevActive*(1-churn);
+   const churnLoss=i===0?0:prevActive-retained;
+   const targetActive=curve[i];
+   const grossAdds=Math.max(0,Math.ceil(targetActive-retained));
+   const spend=grossAdds*cac;
+   const mrr=targetActive*ticket;
+   const baseCost=operatingCostFor(m);
+
+   cash+=mrr-baseCost-spend;
+
+   totalSpend+=spend;totalRevenue+=mrr;totalGrossAdds+=grossAdds;totalChurnLoss+=churnLoss;
+   peakSpend=Math.max(peakSpend,spend);
+   if(cash<minCash){minCash=cash;minCashAt=m}
+   if(cash<reserve)extraCapital=Math.max(extraCapital,reserve-cash);
+
+   const budgetStatus=spend<=budget;
+   const reserveStatus=cash>=reserve;
+   rows.push({m,retained,churnLoss,targetActive,grossAdds,spend,mrr,baseCost,cash,budgetStatus,reserveStatus});
+   prevActive=targetActive
+  });
+
+  const payback=cac/ticket,roas=totalSpend?totalRevenue/totalSpend:0;
+  simInvestment.textContent=BRL.format(totalSpend);
+  simMrr.textContent=BRL.format(target*ticket);
+  simPayback.textContent=`${payback.toFixed(1).replace('.',',')} meses`;
+  simRevenue12.textContent=BRL.format(totalRevenue);
+  simMonths.textContent=BRL.format(peakSpend);
+  simRoas.textContent=`${roas.toFixed(1).replace('.',',')}x`;
+
+  grossAdds12.textContent=NF.format(totalGrossAdds);
+  churnLoss12.textContent=NF.format(Math.round(totalChurnLoss));
+  minCash12.textContent=BRL.format(minCash);
+  minCashMonth.textContent=minCashAt?ml(minCashAt):'—';
+  extraCapital12.textContent=BRL.format(Math.max(0,extraCapital));
+
+  const riskBudget=rows.filter(r=>!r.budgetStatus);
+  const riskReserve=rows.filter(r=>!r.reserveStatus);
+
+  if(!riskReserve.length && !riskBudget.length){
+   decisionTitle.textContent='Plano mensal cabe nas premissas';
+   decisionText.textContent=`A partir de ${ml(startMonth)}, a curva chega a ${NF.format(target)} usuários ativos no mês 12. O plano exige ${BRL.format(totalSpend)} em aquisição, respeita o teto mensal de ${BRL.format(budget)} e mantém caixa acima da reserva de ${BRL.format(reserve)}.`
+  }else if(riskReserve.length){
+   decisionTitle.textContent=`Caixa rompe a reserva em ${ml(riskReserve[0].m)}`;
+   decisionText.textContent=`Para sustentar a curva até ${NF.format(target)} usuários, o plano precisa de aproximadamente ${BRL.format(extraCapital)} adicionais — ou de redução de CAC, crescimento mais gradual ou revisão dos custos. ${riskBudget.length?`Além disso, ${riskBudget.length} mês(es) ultrapassam o teto mensal de aquisição.`:''}`
+  }else{
+   decisionTitle.textContent=`Teto de mídia é excedido em ${ml(riskBudget[0].m)}`;
+   decisionText.textContent=`O caixa suporta o plano, mas ${riskBudget.length} mês(es) pedem investimento acima de ${BRL.format(budget)}. O pico mensal chega a ${BRL.format(peakSpend)}. Aumente o teto nesses meses ou suavize a curva de crescimento.`
+  }
+
+  const maxUsers=Math.max(1,...rows.map(r=>r.targetActive)),maxSpend=Math.max(1,...rows.map(r=>r.spend));
+  monthlySimChart.innerHTML='';
+  rows.forEach(r=>{
+   const el=document.createElement('div');el.className='sim-month';
+   el.innerHTML=`<div class="sim-bars">
+    <div><div class="sim-v">${NF.format(r.targetActive)}</div><div class="sim-vbar users" style="height:${Math.max(3,r.targetActive/maxUsers*145)}px"></div></div>
+    <div><div class="sim-v">${Math.round(r.spend/1000)}k</div><div class="sim-vbar spend" style="height:${Math.max(3,r.spend/maxSpend*145)}px"></div></div>
+   </div><div class="sim-l">${ml(r.m)}</div>`;
+   monthlySimChart.appendChild(el)
+  });
+
+  monthlySimTable.innerHTML=`<thead><tr>
+   <th>Mês</th><th>Base retida</th><th>Churn</th><th>Meta ativos</th><th>Novos usuários</th>
+   <th>Invest. CAC</th><th>MRR</th><th>Custo base</th><th>Caixa final</th><th>Status</th>
+  </tr></thead><tbody>`+
+  rows.map(r=>{
+   const cls=!r.reserveStatus?'risk':'safe';
+   let statusClass='ok',statusText='OK';
+   if(!r.reserveStatus){statusClass='bad';statusText='Caixa'}
+   else if(!r.budgetStatus){statusClass='warn';statusText='Teto CAC'}
+   return `<tr class="${cls}">
+    <td>${ml(r.m)}</td>
+    <td>${NF.format(Math.round(r.retained))}</td>
+    <td>${NF.format(Math.round(r.churnLoss))}</td>
+    <td><b>${NF.format(r.targetActive)}</b></td>
+    <td><b>${NF.format(r.grossAdds)}</b></td>
+    <td class="money">${BRL.format(r.spend)}</td>
+    <td class="money good">${BRL.format(r.mrr)}</td>
+    <td>${BRL.format(r.baseCost)}</td>
+    <td class="money ${r.reserveStatus?'good':'bad'}">${BRL.format(r.cash)}</td>
+    <td><span class="status-pill ${statusClass}">${statusText}</span></td>
+   </tr>`
+  }).join('')+'</tbody>'
+ }
+}
+function renderScenarios(d){
+ scenarioGrid.innerHTML='';scenarioAlerts.innerHTML='';const months=d.meses,baseStart=d.projecaoReceita.usuariosPagantes[months[0]]||20;
+ d.cenarios.forEach(sc=>{const u12=n(sc.usuariosMes12),mrr=u12*n(sc.ticket),pay=n(sc.cac)/Math.max(1,n(sc.ticket)),ltv=n(sc.churnMensal)>0?n(sc.ticket)/n(sc.churnMensal):0,ratio=n(sc.cac)>0?ltv/n(sc.cac):0;const e=document.createElement('div');e.className='scenario '+(sc.nome.toLowerCase()==='base'?'base':'');e.innerHTML=`<div class="tag">${sc.nome}</div><h3>${NF.format(u12)} usuários no mês 12</h3><div class="scenario-metrics"><div class="sm"><small>CAC</small><b>${BRL.format(sc.cac)}</b></div><div class="sm"><small>MRR M12</small><b>${BRL.format(mrr)}</b></div><div class="sm"><small>Payback</small><b>${pay.toFixed(1).replace('.',',')}m</b></div><div class="sm"><small>LTV/CAC simpl.</small><b>${ratio.toFixed(1).replace('.',',')}x</b></div></div>`;scenarioGrid.appendChild(e)});
+ const base=d.cenarios.find(x=>x.nome.toLowerCase()==='base')||d.cenarios[0];if(base){const a=[['Alavanca principal',`CAC ${BRL.format(base.cac)}`,'Cada R$ 10 de redução no CAC diminui diretamente o capital necessário para a mesma meta de aquisição.'],['Risco principal',`Churn ${(n(base.churnMensal)*100).toFixed(1).replace('.',',')}%`,'Se o churn subir, o retorno do investimento em aquisição se deteriora rapidamente.'],['Meta de escala',`${NF.format(base.usuariosMes12)} pagantes`,'Acelerar mídia antes de validar retenção pode antecipar gasto sem garantir receita recorrente.']];a.forEach(x=>{const e=document.createElement('div');e.className='alert';e.innerHTML=`<small>${x[0]}</small><b>${x[1]}</b><p>${x[2]}</p>`;scenarioAlerts.appendChild(e)})}
+}
+
+async function loadAuto(){
+ loadStatus.textContent='Lendo financeiro.json...';
+ try{const r=await fetch(`./financeiro.json?t=${Date.now()}`,{cache:'no-store'});if(!r.ok)throw Error('HTTP');render(await r.json());chooseLabel.hidden=true;loadStatus.textContent=`Atualizado ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`}
+ catch(e){loadStatus.textContent='JSON não encontrado. Escolha o arquivo.';chooseLabel.hidden=false}
+}
+refreshBtn.addEventListener('click',loadAuto);
+fileInput.addEventListener('change',async()=>{const f=fileInput.files?.[0];if(!f)return;try{render(JSON.parse(await f.text()));loadStatus.textContent=`${f.name} carregado`;chooseLabel.hidden=false}catch(e){loadStatus.textContent='JSON inválido'}fileInput.value=''});
+downloadBtn.addEventListener('click',()=>{if(!current)return;const blob=new Blob([JSON.stringify(current,null,2)],{type:'application/json;charset=utf-8'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='financeiro.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),300)});
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(`page-${b.dataset.page}`).classList.add('active')}));
+loadAuto();
+})();
+</script>
+</body>
+</html>
