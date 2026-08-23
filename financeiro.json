@@ -3,7 +3,7 @@
   "modoDemo": true,
   "moeda": "BRL",
   "configuracao": {
-    "caixaInicial": 25000,
+    "caixaInicial": 5000,
     "reservaMinima": 10000,
     "ticketMedio": 60,
     "cacBase": 75,
